@@ -23,6 +23,8 @@ env:
   FTP_USER: u478925405.5tansolution.com
   # The server's certificate is for *.hstgr.io, so connect to FTP_IP under such a name.
   FTP_CERT_NAME: ftp.hstgr.io
+  # The FTP login opens straight into public_html (since 2026-12-04), so no folder prefix.
+  FTP_DIR: ''
 
 jobs:
   deploy:

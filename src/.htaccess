@@ -71,3 +71,8 @@ ErrorDocument 404 /404/index.html
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml image/svg+xml
 </IfModule>
+
+# The deploy keeps its list of uploaded files here; never serve it.
+<Files ".deploy-manifest">
+  Require all denied
+</Files>

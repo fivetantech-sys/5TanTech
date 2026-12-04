@@ -4,6 +4,8 @@
 # run uploaded are never touched.
 #
 # Needs FTP_PASSWORD, FTP_USER, FTP_IP, FTP_CERT_NAME and SITE_URL.
+# FTP_DIR is the site folder as seen from the FTP login: empty when the login
+# opens straight into public_html (as it does since 2026-12-04), else "public_html".
 set -euo pipefail
 
 if [ -z "${FTP_PASSWORD:-}" ]; then
@@ -16,8 +18,9 @@ if [ ! -f index.html ]; then
 fi
 
 base="ftp://$FTP_CERT_NAME"
-# Kept beside public_html, where the web server does not serve it.
-manifest=.deploy-manifest
+site="${FTP_DIR:+$FTP_DIR/}"
+# Inside the site folder when FTP_DIR is empty; .htaccess refuses to serve it.
+manifest="$site.deploy-manifest"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
@@ -31,7 +34,7 @@ remote() {
 upload() {
   local args=() file
   while IFS= read -r file; do
-    args+=(-T "$file" "$base/public_html/$file")
+    args+=(-T "$file" "$base/$site$file")
   done
   remote --ftp-create-dirs "${args[@]}"
 }
@@ -76,7 +79,7 @@ if [ -s "$work/stale" ]; then
   commands=()
   while IFS= read -r file; do
     echo "Removing $file"
-    commands+=(-Q "*DELE public_html/$file")
+    commands+=(-Q "*DELE $site$file")
   done < "$work/stale"
 
   # Then the folders that emptied, deepest first. The server keeps any that still hold files.
@@ -88,7 +91,7 @@ if [ -s "$work/stale" ]; then
     done
   done < "$work/stale" | LC_ALL=C sort -ru > "$work/folders"
   while IFS= read -r folder; do
-    commands+=(-Q "*RMD public_html/$folder")
+    commands+=(-Q "*RMD $site$folder")
   done < "$work/folders"
 
   remote "${commands[@]}" --list-only --output /dev/null "$base/"
