@@ -48,6 +48,15 @@ export class PortfolioComponent {
       demoLink: 'https://plams.5tansolution.com',
     },
     {
+      title: "Zehra's Canvas",
+      category: 'Client Project',
+      description:
+        'An online gallery and shop for a calligraphy artist, with WhatsApp ordering, a see-it-on-your-wall preview and an admin panel for new paintings.',
+      tags: ['PHP', 'SQLite', 'Admin Panel', 'SEO'],
+      image: { src: 'assets/portfolio/zehras-canvas.webp', width: 900, height: 416 },
+      demoLink: 'https://zehrascanvas.5tansolution.com',
+    },
+    {
       title: '5Tan ERP Suite',
       category: 'Enterprise Product',
       description:
