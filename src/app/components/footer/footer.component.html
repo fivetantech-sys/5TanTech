@@ -1,0 +1,86 @@
+<footer class="footer-root">
+
+  <div class="footer-border-top" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+    <div class="footer-grid">
+
+      <div class="brand-col">
+        <a routerLink="/" class="brand-logo" aria-label="5Tan Solutions home">
+          <img src="assets/logo-dark.png" alt="" width="160" height="59" loading="lazy" class="logo-img block dark:hidden" />
+          <img src="assets/logo-light.png" alt="" width="160" height="59" loading="lazy" class="logo-img hidden dark:block" />
+        </a>
+
+        <p class="brand-desc">
+          We design, build and support software, AI assistants and data dashboards for clients worldwide.
+        </p>
+
+        <ul class="social-row">
+          @for (social of socials; track social.label) {
+            <li>
+              <a
+                [href]="social.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                [attr.aria-label]="social.label + ' (opens in a new tab)'"
+              >
+                <span [innerHTML]="social.svg" aria-hidden="true"></span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <nav class="link-col" aria-labelledby="footer-services">
+        <h2 id="footer-services" class="col-heading">Services</h2>
+        <ul class="link-list">
+          @for (name of featuredServices; track name) {
+            <li>
+              <a [routerLink]="pagePath(name)" class="footer-link">{{ name }}</a>
+            </li>
+          }
+          <li><a routerLink="/" fragment="services" class="footer-link all-services">All services</a></li>
+        </ul>
+      </nav>
+
+      <nav class="link-col" aria-labelledby="footer-company">
+        <h2 id="footer-company" class="col-heading">Company</h2>
+        <ul class="link-list">
+          <li><a routerLink="/" fragment="work" class="footer-link">Our Work</a></li>
+          <li><a routerLink="/" fragment="process" class="footer-link">How We Work</a></li>
+          <li><a routerLink="/" fragment="faq" class="footer-link">FAQ</a></li>
+          <li><a routerLink="/" fragment="contact" class="footer-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="link-col">
+        <h2 class="col-heading">Get in Touch</h2>
+        <ul class="link-list">
+          <li class="contact-item">
+            <lucide-icon [img]="MailIcon" class="contact-icon" aria-hidden="true" />
+            <a [href]="'mailto:' + email" class="footer-link">{{ email }}</a>
+          </li>
+          <li class="contact-item">
+            <lucide-icon [img]="MapPinIcon" class="contact-icon" aria-hidden="true" />
+            <span>Remote · Worldwide</span>
+          </li>
+          <li class="contact-item">
+            <lucide-icon [img]="ClockIcon" class="contact-icon" aria-hidden="true" />
+            <span>Monday to Friday, async across time zones</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom" data-keep-clear>
+      <p class="copyright">© {{ currentYear }} 5Tan Solutions. All rights reserved.</p>
+      <div class="bottom-links">
+        <a routerLink="/privacy" class="footer-link">Privacy Policy</a>
+        <a routerLink="/terms" class="footer-link">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>

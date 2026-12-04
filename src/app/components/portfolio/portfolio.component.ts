@@ -1,0 +1,94 @@
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LucideAngularModule, ArrowRight, ExternalLink, GraduationCap } from 'lucide-angular';
+import { RevealDirective } from '../../directives/reveal.directive';
+import { LeadService } from '../../services/lead.service';
+
+interface Project {
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  /** Without an image the card shows a plain cover with an icon. */
+  image?: {
+    src: string;
+    /** Intrinsic size, so the browser reserves space before the image loads. */
+    width: number;
+    height: number;
+  };
+  demoLink?: string;
+}
+
+@Component({
+  selector: 'app-portfolio',
+  standalone: true,
+  imports: [RouterLink, LucideAngularModule, RevealDirective],
+  templateUrl: './portfolio.component.html',
+  styleUrl: './portfolio.component.css',
+})
+export class PortfolioComponent {
+  private readonly lead = inject(LeadService);
+  readonly ArrowRightIcon = ArrowRight;
+  readonly ExternalLinkIcon = ExternalLink;
+  readonly CoverIcon = GraduationCap;
+
+  /** Projects shown before "View all". */
+  readonly featured = 3;
+  readonly showAll = signal(false);
+
+  /** Projects with a live demo come first: they are the proof a visitor can check. */
+  readonly projects: Project[] = [
+    {
+      title: 'Library Management System (PLAMS)',
+      category: 'SaaS Product',
+      description:
+        'A library system for catalogues, loans and memberships, with public search so readers can find books near them.',
+      tags: ['Laravel', 'MySQL', 'Dashboard'],
+      image: { src: 'assets/portfolio/plams.webp', width: 900, height: 416 },
+      demoLink: 'https://plams.5tansolution.com',
+    },
+    {
+      title: '5Tan ERP Suite',
+      category: 'Enterprise Product',
+      description:
+        'Finance, HR, procurement and operations in one system, with role-based dashboards and real-time reporting.',
+      tags: ['Angular', 'Laravel', 'MySQL', 'REST API'],
+      image: { src: 'assets/portfolio/erp-suite.jpg', width: 600, height: 400 },
+    },
+    {
+      title: 'School ERP Management System',
+      category: 'Education Product',
+      description:
+        'Attendance, exams, fees and class communication in one portal, with performance insights for schools and institutes.',
+      tags: ['Laravel', 'MySQL', 'Bootstrap', 'jQuery'],
+    },
+    {
+      title: 'Healthcare Management System',
+      category: 'Industry Solution',
+      description:
+        'Appointments, patient records and lab workflows connected, so clinic staff and doctors stay coordinated.',
+      tags: ['Angular', 'Laravel', 'MySQL', 'Scheduling'],
+      image: { src: 'assets/portfolio/healthcare.jpg', width: 600, height: 400 },
+    },
+    {
+      title: 'Real Estate CRM Platform',
+      category: 'Client Project',
+      description:
+        'Listings, lead pipelines and agent dashboards that show a real estate team where each deal stands.',
+      tags: ['React', 'Laravel', 'CRM', 'Analytics'],
+      image: { src: 'assets/portfolio/real-estate.jpg', width: 600, height: 400 },
+    },
+    {
+      title: 'Logistics Tracking Dashboard',
+      category: 'Operations Product',
+      description:
+        'Live shipment and fleet tracking, with route insights and delivery status on one dashboard.',
+      tags: ['React', 'Mapbox', 'Node.js', 'WebSockets'],
+      image: { src: 'assets/portfolio/logistics.jpg', width: 600, height: 400 },
+    },
+  ];
+
+  requestWalkthrough(title: string): void {
+    this.lead.suggest(`I would like a walkthrough of the ${title}.`);
+  }
+}

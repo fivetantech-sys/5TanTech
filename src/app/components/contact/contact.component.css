@@ -1,0 +1,309 @@
+/* Light mode is the default; :host-context(.dark) overrides it. */
+:host {
+  display: block;
+  --border: #cbd5e1;
+  --card: rgba(255, 255, 255, 0.94);
+  --field: #fff;
+  --text: #0f172a;
+  --muted: #475569;
+  --error: #b91c1c;
+  --link: #4338ca;
+}
+
+:host-context(.dark) {
+  --border: #334155;
+  --card: rgba(15, 23, 42, 0.85);
+  --field: rgba(30, 41, 59, 0.6);
+  --text: #e2e8f0;
+  --muted: #a8b5c8;
+  --error: #fca5a5;
+  --link: #a5b4fc;
+}
+
+.contact-dot-grid {
+  background-size: 4rem 4rem;
+  background-image:
+    linear-gradient(to right, #cbd5e1 1px, transparent 1px),
+    linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
+}
+
+:host-context(.dark) .contact-dot-grid {
+  background-image:
+    linear-gradient(to right, #1e293b 1px, transparent 1px),
+    linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+}
+
+/* ── Form ─────────────────────────────────────── */
+.form-card {
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  overflow: hidden;
+  box-shadow: 0 32px 64px rgba(15, 23, 42, 0.08);
+}
+
+.form-card-header {
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* 16px text stops iOS from zooming in on focus. */
+.field {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.65rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+:host-context(.dark) select.field option,
+:host-context(.dark) select.field optgroup {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+textarea.field {
+  min-height: 7.5rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.field::placeholder {
+  color: #64748b;
+}
+
+:host-context(.dark) .field::placeholder {
+  color: #8291a8;
+}
+
+.field:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.field-hint,
+.field-error {
+  font-size: 0.75rem;
+  min-height: 1rem;
+}
+
+/* An error line takes room only when there is an error, so the fields stay evenly spaced. */
+.field-error:empty {
+  position: absolute;
+}
+
+select.field option,
+select.field optgroup {
+  background-color: #fff;
+  color: #0f172a;
+}
+
+.field-hint {
+  color: var(--muted);
+}
+
+.field-error {
+  color: var(--error);
+  font-weight: 500;
+}
+
+.form-error {
+  font-size: 0.85rem;
+  color: var(--error);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid currentColor;
+}
+
+.form-error a,
+.form-disclaimer a {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.875rem;
+  border: none;
+  background-color: #4f46e5;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #4338ca;
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-disclaimer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ── Success state ────────────────────────────── */
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.success h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.success-icon {
+  width: 3rem;
+  height: 3rem;
+  color: #059669;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ── Discovery package ────────────────────────── */
+.offer-card {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: var(--card);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.offer-card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.offer-kicker {
+  margin-bottom: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--link);
+}
+
+.offer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.offer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.offer-check {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  color: #6366f1;
+}
+
+/* ── What happens next ────────────────────────── */
+.next-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.next-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.next-number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  background: rgba(99, 102, 241, 0.14);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--link);
+}

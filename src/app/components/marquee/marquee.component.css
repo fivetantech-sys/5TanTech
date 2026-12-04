@@ -1,0 +1,112 @@
+.marquee-wrapper {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.marquee-track:hover,
+.marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.marquee-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background-color: #fff;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.marquee-toggle:hover {
+  border-color: #94a3b8;
+}
+
+.marquee-toggle:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+:host-context(.dark) .marquee-toggle {
+  border-color: #334155;
+  background-color: #0f172a;
+  color: #cbd5e1;
+}
+
+/* Nothing moves with reduced motion, so the button has nothing to do. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-toggle {
+    display: none;
+  }
+}
+
+.tech-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.65rem 1.35rem 0.65rem 0.65rem;
+  border-radius: 0.875rem;
+  border: 1px solid #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.85);
+  min-width: max-content;
+  /* A margin (not a flex gap) keeps the -50% loop seamless. */
+  margin-right: 2rem;
+}
+
+:host-context(.dark) .tech-chip {
+  border-color: #1e293b;
+  background-color: rgba(15, 23, 42, 0.6);
+}
+
+/* Logo tile: brand-tinted backing + consistent SVG size */
+.tech-logo-wrap {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+:host-context(.dark) .tech-logo-wrap {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.tech-logo-img {
+  display: block;
+  width: 1.625rem;
+  height: 1.625rem;
+  object-fit: contain;
+}
+
+.tech-logo-inline {
+  display: flex;
+  width: 1.625rem;
+  height: 1.625rem;
+  align-items: center;
+  justify-content: center;
+}
+
+:host ::ng-deep .tech-logo-inline svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 1.625rem;
+  max-height: 1.625rem;
+}

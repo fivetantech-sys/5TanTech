@@ -1,0 +1,73 @@
+# Never show a folder listing
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404/index.html
+
+# Pages are folders holding index.html: serve them without adding a trailing slash
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # One address for the site: www goes to the bare domain. Search engines then see one copy,
+  # and FormSubmit (which activates each address separately) only ever sees one.
+  RewriteCond %{HTTP_HOST} ^www\.5tansolution\.com$ [NC]
+  RewriteRule ^ https://5tansolution.com%{REQUEST_URI} [L,R=301]
+
+  # Force HTTPS on the live domain (skipped on local servers)
+  RewriteCond %{HTTP_HOST} (^|\.)5tansolution\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Block browsing of the asset folders
+  RewriteRule ^assets/(.*/)?$ - [F,L]
+
+  # Home page
+  RewriteRule ^$ index.html [L]
+
+  # Serve real files as they are
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Pre-rendered pages, for example /privacy
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+  # Anything else does not exist
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+# Keep Hostinger's temporary address out of search results (the live domain is unaffected)
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "\.hostingersite\.com$" TEMPORARY_HOST
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" env=TEMPORARY_HOST
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Browsers use HTTPS only for 30 days after a secure visit
+  Header set Strict-Transport-Security "max-age=2592000"
+
+  # Only these sources may load. Update this when adding a third-party service.
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://*.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tawk.to https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://*.tawk.to; img-src 'self' data: https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link https://s3.amazonaws.com; connect-src 'self' https://formsubmit.co https://*.tawk.to wss://*.tawk.to; frame-src 'self' https://*.tawk.to; media-src 'self' https://*.tawk.to; worker-src 'self' blob:; form-action 'self' https://*.tawk.to; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+
+  # Hashed build files never change, so cache them for a year
+  <FilesMatch "-[A-Z0-9]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>

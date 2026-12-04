@@ -1,0 +1,34 @@
+<section id="engagement" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-labelledby="engagement-heading">
+
+  <div class="text-center mb-10 sm:mb-14">
+    <span class="section-badge">Ways to Work With Us</span>
+    <h2 id="engagement-heading" class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+      Start where <span class="text-gradient">you are</span>
+    </h2>
+    <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-base sm:text-lg">
+      Plan first, build the whole product, add people to your team or hand us the upkeep.
+    </p>
+  </div>
+
+  <ul class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    @for (option of options; track option.title; let i = $index) {
+      <li
+        appReveal
+        [style.animation-delay]="(i * 0.04) + 's'"
+        class="group relative flex flex-col p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 hover:border-indigo-500/60 focus-within:border-indigo-500 transition-colors"
+      >
+        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-2">{{ option.when }}</p>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{{ option.title }}</h3>
+        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">{{ option.description }}</p>
+        <a
+          routerLink="/" fragment="contact"
+          (click)="choose(option)"
+          class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300 after:absolute after:inset-0 after:rounded-2xl"
+        >
+          {{ option.action }}
+          <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+        </a>
+      </li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+/* Every card is a link, to a live demo or to the contact form. */
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #312e81, #4f46e5 55%, #7c3aed);
+}
+
+.is-linked {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.is-linked:hover,
+.is-linked:focus-within {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+}
+
+.is-linked:hover img {
+  transform: scale(1.05);
+}
+
+.category-badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.375rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background-color: #4f46e5;
+}
+
+.tag {
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.375rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+:host-context(.dark) .tag {
+  background-color: rgba(30, 41, 59, 0.8);
+  color: #a8b5c8;
+  border-color: rgba(51, 65, 85, 0.6);
+}

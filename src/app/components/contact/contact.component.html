@@ -1,0 +1,174 @@
+<section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
+
+  <div class="absolute inset-0 opacity-25 dark:opacity-20 pointer-events-none contact-dot-grid" aria-hidden="true"></div>
+
+  <!-- Mobile order: heading, form, package. Desktop: form sits in the right column. -->
+  <div class="max-w-6xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-14 gap-y-8 items-start">
+
+    <div>
+      <span class="section-badge">Get Started</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+        Tell us what you <span class="text-gradient">want to build</span>
+      </h2>
+      <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
+        Send a short description and we reply within 24 hours. For larger ideas, we offer a
+        fixed-price, 7-day discovery package so you can see the plan before committing to a build.
+      </p>
+    </div>
+
+    <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2">
+      <div class="form-card">
+        @if (status() === 'sent') {
+          <div class="success" role="status" tabindex="-1">
+            <lucide-icon [img]="CheckCircleIcon" class="success-icon" aria-hidden="true" />
+            <h3>Thank you, your message is on its way</h3>
+            <p>We will reply to <strong>{{ sentTo }}</strong> within 24 hours.</p>
+            <button type="button" class="link-btn" (click)="reset()">Send another message</button>
+          </div>
+        } @else {
+          <div class="form-card-header">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Tell us about your project</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">All fields are required unless marked optional.</p>
+          </div>
+
+          <form class="form-body" #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
+
+            <!-- Honeypot: hidden from people, often filled by bots -->
+            <div class="sr-only" aria-hidden="true">
+              <label for="contact-hp">Leave this empty</label>
+              <input id="contact-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" [(ngModel)]="honeypot" />
+            </div>
+
+            <div class="field-group">
+              <label for="name" class="field-label">Full name</label>
+              <input
+                id="name" name="name" type="text" class="field" autocomplete="name" maxlength="100"
+                [(ngModel)]="form.name" #nameField="ngModel" required pattern=".*\S.*"
+                [attr.aria-invalid]="nameField.invalid && nameField.touched"
+                aria-describedby="name-error"
+              />
+              <p id="name-error" class="field-error" aria-live="polite">
+                @if (nameField.invalid && nameField.touched) { Please enter your name. }
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="email" class="field-label">Email</label>
+              <input
+                id="email" name="email" type="email" class="field" autocomplete="email" maxlength="150"
+                placeholder="you@company.com"
+                [(ngModel)]="form.email" #emailField="ngModel" required [pattern]="emailPattern"
+                [attr.aria-invalid]="emailField.invalid && emailField.touched"
+                aria-describedby="email-error"
+              />
+              <p id="email-error" class="field-error" aria-live="polite">
+                @if (emailField.invalid && emailField.touched) { Please enter a valid email address. }
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="field-group">
+                <label for="service" class="field-label">Service <span class="optional">(optional)</span></label>
+                <select
+                  id="service" name="service" class="field"
+                  [ngModel]="lead.service()" (ngModelChange)="lead.service.set($event)"
+                >
+                  <option value="">Not sure yet</option>
+                  @for (group of serviceGroups; track group.id) {
+                    <optgroup [label]="group.label">
+                      @for (name of group.services; track name) {
+                        <option [value]="name">{{ name }}</option>
+                      }
+                    </optgroup>
+                  }
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="budget" class="field-label">Budget <span class="optional">(optional)</span></label>
+                <select id="budget" name="budget" class="field" [(ngModel)]="form.budget">
+                  <option value="">Select a range</option>
+                  @for (option of budgetOptions; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="brief" class="field-label">What do you need?</label>
+              <textarea
+                id="brief" name="brief" class="field" rows="5" maxlength="4000"
+                placeholder="The problem you are solving, who it is for and any deadline"
+                [(ngModel)]="form.brief" #briefField="ngModel" required
+                [attr.aria-invalid]="briefField.touched && briefLength < minBrief"
+                aria-describedby="brief-hint"
+              ></textarea>
+              <p id="brief-hint" [class]="briefField.touched && briefLength < minBrief ? 'field-error' : 'field-hint'">
+                @if (briefLength < minBrief) {
+                  At least {{ minBrief }} characters ({{ minBrief - briefLength }} to go).
+                } @else {
+                  Thanks, that is enough to get started.
+                }
+              </p>
+            </div>
+
+            @if (status() === 'failed') {
+              <p class="form-error" role="alert">
+                Your message could not be sent.
+                <a [href]="mailtoLink">Email it to {{ email }}</a> instead, or try again.
+              </p>
+            }
+
+            <button type="submit" class="submit-btn" data-keep-clear [disabled]="!ready() || status() === 'sending'">
+              @if (status() === 'sending') {
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Sending…</span>
+              } @else {
+                <span>Send My Project Brief</span>
+                <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+              }
+            </button>
+
+            <p class="form-disclaimer">
+              We use your details only to reply to you. See our
+              <a routerLink="/privacy">privacy policy</a>.
+            </p>
+          </form>
+        }
+      </div>
+    </div>
+
+    <div>
+      <div class="offer-card">
+        <div class="offer-card-header">
+          <p class="offer-kicker">Optional first step · Fixed price</p>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">7-day discovery package</h3>
+        </div>
+        <ul class="offer-list">
+          @for (item of offerItems; track item) {
+            <li class="offer-item">
+              <lucide-icon [img]="CheckIcon" class="offer-check" aria-hidden="true" />
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <h3 class="text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white mb-3">What happens next</h3>
+      <ol class="next-steps">
+        @for (step of nextSteps; track step; let i = $index) {
+          <li class="next-step">
+            <span class="next-number" aria-hidden="true">{{ i + 1 }}</span>
+            <span>{{ step }}</span>
+          </li>
+        }
+      </ol>
+
+      <p class="mt-5 text-sm text-slate-600 dark:text-slate-400">
+        Prefer email? Write to
+        <a [href]="'mailto:' + email" class="font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-2">{{ email }}</a>.
+      </p>
+    </div>
+  </div>
+</section>

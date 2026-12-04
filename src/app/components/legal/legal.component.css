@@ -1,0 +1,72 @@
+:host {
+  display: block;
+}
+
+.legal-shell {
+  min-height: 100vh;
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 6.5rem 0 3rem;
+  color: #334155;
+}
+
+:host-context(.dark) .legal-shell {
+  color: #cbd5e1;
+}
+
+.legal-body a {
+  color: #4338ca;
+  text-decoration: underline;
+}
+
+:host-context(.dark) .legal-body a {
+  color: #a5b4fc;
+}
+
+.legal-body {
+  line-height: 1.7;
+}
+
+.legal-body h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.legal-body h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+:host-context(.dark) .legal-body h1,
+:host-context(.dark) .legal-body h2 {
+  color: #f8fafc;
+}
+
+.legal-updated {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+:host-context(.dark) .legal-updated {
+  color: #94a3b8;
+}
+
+.legal-body p {
+  margin: 0 0 1rem;
+}
+
+.legal-body ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-body li {
+  margin-bottom: 0.5rem;
+}

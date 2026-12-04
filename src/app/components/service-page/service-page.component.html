@@ -1,0 +1,118 @@
+<header class="px-4 sm:px-6 pt-28 pb-14 sm:pt-36 sm:pb-20 text-center">
+  <div class="max-w-3xl mx-auto">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-slate-600 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center justify-center gap-2">
+        <li><a routerLink="/" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ page.service }}</li>
+      </ol>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">
+      {{ page.headline }}
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-8">{{ page.intro }}</p>
+
+    <a
+      routerLink="/" fragment="contact"
+      (click)="lead.service.set(page.service)"
+      class="start-link group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors"
+    >
+      Start a Project
+      <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+    </a>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-16 sm:pb-24" aria-labelledby="covers-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="covers-heading" class="text-2xl md:text-4xl font-extrabold tracking-tight text-center text-slate-900 dark:text-white mb-8">
+      What this covers
+    </h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      @for (item of page.covers; track item) {
+        <li class="flex items-start gap-3 p-5 rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800">
+          <lucide-icon [img]="CheckIcon" class="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <span class="text-slate-700 dark:text-slate-300">{{ item }}</span>
+        </li>
+      }
+    </ul>
+    <p class="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <strong class="text-slate-900 dark:text-white">Tools:</strong> {{ page.tools.join(', ') }}
+    </p>
+  </div>
+</section>
+
+@if (page.example; as example) {
+  <section class="px-4 sm:px-6 pb-16 sm:pb-24" aria-labelledby="example-heading">
+    <div class="max-w-4xl mx-auto overflow-hidden rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800">
+      <img [src]="example.image" [alt]="example.imageAlt" width="900" height="416" loading="lazy" class="w-full h-auto" />
+      <div class="p-6 sm:p-8">
+        <span class="section-badge">An example from our work</span>
+        <h2 id="example-heading" class="text-2xl font-bold text-slate-900 dark:text-white mb-3">{{ example.name }}</h2>
+        <p class="text-slate-600 dark:text-slate-400 mb-5">{{ example.text }}</p>
+        <a
+          [href]="example.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="demo-link more-btn inline-flex items-center gap-2"
+        >
+          View live demo
+          <span class="sr-only">(opens in a new tab)</span>
+          <lucide-icon [img]="ExternalLinkIcon" class="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+}
+
+<app-process [service]="page.service" />
+
+<section class="px-4 sm:px-6 py-16 sm:py-24" aria-labelledby="questions-heading">
+  <div class="max-w-3xl mx-auto">
+    <h2 id="questions-heading" class="text-2xl md:text-4xl font-extrabold tracking-tight text-center text-slate-900 dark:text-white mb-8">
+      Common questions
+    </h2>
+    @for (item of page.questions; track item.question) {
+      <div class="mb-4 p-6 rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{{ item.question }}</h3>
+        <p class="text-slate-600 dark:text-slate-400">{{ item.answer }}</p>
+      </div>
+    }
+
+    <div class="mt-12 text-center" data-keep-clear>
+      <p class="text-slate-600 dark:text-slate-400 mb-5">
+        Tell us what you need. We reply within 24 hours.
+      </p>
+      <a
+        routerLink="/" fragment="contact"
+        (click)="lead.service.set(page.service)"
+        class="start-link inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors"
+      >
+        Start a Project
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<nav class="px-4 sm:px-6 pb-16 sm:pb-24" aria-labelledby="related-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="related-heading" class="text-xl md:text-2xl font-extrabold tracking-tight text-center text-slate-900 dark:text-white mb-6">
+      Related services
+    </h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      @for (other of related; track other.slug) {
+        <li class="flex">
+          <a
+            [routerLink]="'/services/' + other.slug"
+            class="related-link flex w-full items-center justify-between gap-3 p-5 rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors"
+          >
+            {{ other.service }}
+            <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 shrink-0 text-indigo-700 dark:text-indigo-300" aria-hidden="true" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>

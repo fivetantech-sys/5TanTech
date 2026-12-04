@@ -1,0 +1,60 @@
+<section id="process" class="py-16 sm:py-24 px-4 sm:px-6 bg-slate-100/70 dark:bg-slate-900/30 border-y border-slate-200 dark:border-slate-800">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-10 sm:mb-14">
+      <span class="section-badge">How We Work</span>
+      <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+        A process you can <span class="text-gradient">follow</span>
+      </h2>
+      <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-base sm:text-lg">
+        A project manager owns your delivery from the first workshop to launch, so you always know what is done and what is next.
+      </p>
+    </div>
+
+    <ol class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+      @for (step of steps(); track step.step; let i = $index) {
+        <li
+          appReveal
+          [style.animation-delay]="(i * 0.1) + 's'"
+          class="flex flex-col p-6 rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <span class="step-badge">Step {{ step.step }}</span>
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300" aria-hidden="true">
+              <lucide-icon [img]="step.icon" class="w-5 h-5" />
+            </div>
+          </div>
+
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{{ step.title }}</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">{{ step.description }}</p>
+
+          <ul class="mt-auto space-y-2">
+            @for (bullet of step.bullets; track bullet) {
+              <li class="bullet-item">
+                <span class="bullet-dot" aria-hidden="true"></span>
+                {{ bullet }}
+              </li>
+            }
+          </ul>
+        </li>
+      }
+    </ol>
+
+    <ul class="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+      @for (item of commitments(); track item) {
+        <li class="pm-badge">{{ item }}</li>
+      }
+    </ul>
+
+    <div class="mt-10 text-center">
+      <a
+        routerLink="/" fragment="contact"
+        (click)="start()"
+        class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors glow-indigo"
+      >
+        Start a Project
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>

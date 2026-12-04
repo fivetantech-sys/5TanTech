@@ -1,0 +1,99 @@
+<section id="work" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+
+  <div class="text-center mb-10 sm:mb-14">
+    <span class="section-badge">Our Work</span>
+    <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+      Projects &amp; <span class="text-gradient">products</span>
+    </h2>
+    <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-base sm:text-lg">
+      A selection of platforms we have worked on. Try PLAMS live, or ask for a walkthrough of the one closest to your idea.
+    </p>
+  </div>
+
+  <ul id="project-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (project of projects; track project.title; let i = $index) {
+      <li
+        appReveal
+        [class.!hidden]="!showAll() && i >= featured"
+        [style.animation-delay]="((i % 3) * 0.05) + 's'"
+        class="is-linked group relative flex flex-col rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50"
+      >
+        <div class="relative h-48 sm:h-52 overflow-hidden">
+          @if (project.image; as image) {
+            <img
+              [src]="image.src"
+              alt=""
+              [attr.width]="image.width"
+              [attr.height]="image.height"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent" aria-hidden="true"></div>
+          } @else {
+            <div class="cover" aria-hidden="true">
+              <lucide-icon [img]="CoverIcon" class="w-16 h-16" />
+            </div>
+          }
+          <span class="category-badge absolute bottom-4 left-4">{{ project.category }}</span>
+        </div>
+
+        <div class="flex flex-col flex-1 p-5 sm:p-6">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{{ project.title }}</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">{{ project.description }}</p>
+
+          <ul class="flex flex-wrap gap-1.5 mt-auto" aria-label="Technologies">
+            @for (tag of project.tags; track tag) {
+              <li class="tag">{{ tag }}</li>
+            }
+          </ul>
+
+          @if (project.demoLink) {
+            <a
+              [href]="project.demoLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300 after:absolute after:inset-0 after:rounded-2xl"
+            >
+              View live demo
+              <span class="sr-only">of {{ project.title }} (opens in a new tab)</span>
+              <lucide-icon [img]="ExternalLinkIcon" class="w-4 h-4" aria-hidden="true" />
+            </a>
+          } @else {
+            <a
+              routerLink="/" fragment="contact"
+              (click)="requestWalkthrough(project.title)"
+              class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300 after:absolute after:inset-0 after:rounded-2xl"
+            >
+              Request a walkthrough
+              <span class="sr-only">of {{ project.title }}</span>
+              <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+            </a>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+
+  <div class="mt-8 text-center">
+    <button
+      type="button"
+      class="more-btn"
+      (click)="showAll.set(!showAll())"
+      [attr.aria-expanded]="showAll()"
+      aria-controls="project-list"
+    >
+      {{ showAll() ? 'Show fewer projects' : 'View all ' + projects.length + ' projects' }}
+    </button>
+  </div>
+
+  <div class="mt-10 text-center">
+    <p class="text-slate-600 dark:text-slate-400 mb-5 text-sm">Have something similar in mind?</p>
+    <a
+      routerLink="/" fragment="contact"
+      class="inline-flex items-center gap-2 px-6 sm:px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors glow-indigo"
+    >
+      Start a Project
+      <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+    </a>
+  </div>
+</section>

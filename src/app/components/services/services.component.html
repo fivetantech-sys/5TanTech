@@ -1,0 +1,85 @@
+<section id="services" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+
+  <div class="text-center mb-8 sm:mb-10">
+    <span class="section-badge">What We Do</span>
+    <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+      Services built for <span class="text-gradient">your next stage</span>
+    </h2>
+    <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-base sm:text-lg">
+      From first idea to launch and ongoing support. Choose an area, then open a service to see what it covers.
+    </p>
+  </div>
+
+  <div role="tablist" aria-label="Service categories" class="tab-list">
+    @for (group of groups; track group.id; let i = $index) {
+      <button
+        type="button"
+        role="tab"
+        class="tab"
+        [id]="'tab-' + group.id"
+        [attr.aria-controls]="'panel-' + group.id"
+        [attr.aria-selected]="lead.serviceGroup() === group.id"
+        [attr.tabindex]="lead.serviceGroup() === group.id ? 0 : -1"
+        (click)="lead.serviceGroup.set(group.id)"
+        (keydown)="onTabKey($event, i)"
+      >
+        {{ group.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Every category is in the page, so search engines can read all of them -->
+  @for (group of groups; track group.id) {
+    <div
+      role="tabpanel"
+      [id]="'panel-' + group.id"
+      [attr.aria-labelledby]="'tab-' + group.id"
+      [hidden]="lead.serviceGroup() !== group.id"
+    >
+      <ul class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        @for (service of group.services; track service.title; let i = $index) {
+          <li
+            appReveal
+            [style.animation-delay]="(i * 0.04) + 's'"
+            class="group relative flex flex-col p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-indigo-900/10 transition-[border-color,box-shadow] duration-300 focus-within:border-indigo-500"
+          >
+            <div class="flex items-center gap-3 sm:block">
+              <div class="icon-tile sm:mb-4" aria-hidden="true">
+                <lucide-icon [img]="service.icon" class="w-5 h-5" />
+              </div>
+              <h3 class="text-base sm:text-lg font-bold leading-snug text-slate-900 dark:text-white sm:mb-2">
+                {{ service.title }}
+              </h3>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mt-3 sm:mt-0 mb-4">
+              {{ service.description }}
+            </p>
+
+            <ul class="hidden sm:flex flex-wrap gap-1.5 mt-auto mb-4" aria-label="Skills and tools">
+              @for (tag of service.tags; track tag) {
+                <li class="tag">{{ tag }}</li>
+              }
+            </ul>
+
+            <!-- The stretched link makes the whole card clickable -->
+            <a
+              [routerLink]="pagePath(service.title)"
+              class="mt-auto sm:mt-0 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300 after:absolute after:inset-0 after:rounded-2xl"
+            >
+              Learn more
+              <span class="sr-only">about {{ service.title }}</span>
+              <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  <p class="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
+    Not sure what you need?
+    <a routerLink="/" fragment="contact" (click)="lead.service.set('')" class="font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-2">Describe the problem</a>
+    and we will suggest an approach.
+  </p>
+</section>

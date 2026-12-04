@@ -1,0 +1,133 @@
+<div class="legal-shell">
+  <article class="legal-body">
+    @if (page === 'privacy') {
+      <h1>Privacy Policy</h1>
+      <p class="legal-updated">Last updated: {{ lastUpdated }}</p>
+
+      <p>
+        This policy explains what information 5Tan Solutions ("we", "us") collects through this
+        website, why we collect it, and the choices you have.
+      </p>
+
+      <h2>Information we collect</h2>
+      <ul>
+        <li>
+          <strong>Contact form.</strong> When you submit the project form we receive your name,
+          email address, the service and budget range you choose, and the message you write.
+        </li>
+        <li>
+          <strong>Live chat.</strong> If you use the chat widget we receive the messages you send
+          and any contact details you choose to share.
+        </li>
+        <li>
+          <strong>Technical data.</strong> Our service providers may log standard technical
+          information such as your IP address, browser type and the pages you visit.
+        </li>
+        <li>
+          <strong>Theme preference.</strong> Your light or dark mode choice is saved in your
+          browser's local storage. It is not sent to us.
+        </li>
+      </ul>
+
+      <h2>How we use it</h2>
+      <ul>
+        <li>To reply to your enquiry and discuss your project.</li>
+        <li>To provide support through live chat.</li>
+        <li>To keep the website secure and working properly.</li>
+      </ul>
+      <p>We do not sell your personal information and we do not use it for advertising.</p>
+
+      <h2>Service providers</h2>
+      <p>We use a small number of third-party services to run this site:</p>
+      <ul>
+        <li><strong>FormSubmit</strong> delivers contact form submissions to our inbox.</li>
+        <li>
+          <strong>Tawk.to</strong> provides live chat. It loads only after you press the chat
+          button, and may then set cookies in your browser to keep your chat session.
+        </li>
+        <li><strong>Google Fonts</strong> serves the fonts used on this site.</li>
+      </ul>
+      <p>
+        These providers process data under their own privacy policies and may store it outside
+        your country.
+      </p>
+
+      <h2>How long we keep it</h2>
+      <p>
+        We keep enquiries and chat conversations for as long as needed to respond and to maintain
+        our business records, then delete them.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask us for a copy of the personal information we hold about you, ask us to correct
+        or delete it, or object to how we use it. Email
+        <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a> and we will respond.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy from time to time. The date at the top shows the latest version.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy: <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
+      </p>
+    } @else {
+      <h1>Terms of Service</h1>
+      <p class="legal-updated">Last updated: {{ lastUpdated }}</p>
+
+      <p>
+        These terms apply to your use of the 5Tan Solutions website. By using the site you agree
+        to them.
+      </p>
+
+      <h2>About this website</h2>
+      <p>
+        This website describes our services and lets you contact us. Its content is general
+        information, not a binding offer. Descriptions, timelines and pricing on the site are
+        indicative only.
+      </p>
+
+      <h2>Project engagements</h2>
+      <p>
+        Any work we do for you is governed by a separate written agreement or statement of work
+        signed by both parties. That agreement, not this website, sets the scope, price,
+        timeline, guarantees, support and intellectual property terms for your project.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <ul>
+        <li>Do not use the site in a way that breaks the law or harms others.</li>
+        <li>Do not attempt to disrupt the site or gain unauthorised access to it.</li>
+        <li>Do not submit false, misleading or abusive information through our forms or chat.</li>
+      </ul>
+
+      <h2>Intellectual property</h2>
+      <p>
+        The content of this website, including text, design and logos, belongs to 5Tan Solutions
+        or its licensors. Third-party names and logos shown on the site belong to their owners
+        and are used to describe the technologies we work with.
+      </p>
+
+      <h2>Third-party links</h2>
+      <p>
+        The site links to third-party websites. We are not responsible for their content or
+        practices.
+      </p>
+
+      <h2>Disclaimer and liability</h2>
+      <p>
+        The website is provided "as is". To the extent permitted by law, we are not liable for
+        any loss arising from your use of the website or reliance on its content.
+      </p>
+
+      <h2>Changes to these terms</h2>
+      <p>We may update these terms from time to time. The date at the top shows the latest version.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms: <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
+      </p>
+    }
+  </article>
+</div>

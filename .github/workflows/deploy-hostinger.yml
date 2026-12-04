@@ -1,0 +1,47 @@
+# Tests and builds every push to main, then uploads the build to the live site (5tansolution.com).
+# Work happens on dev-raza and reaches main through a pull request, so only merged work goes live.
+# Needs one repository secret: FTP_PASSWORD (hPanel > Files > FTP Accounts).
+# A file this workflow uploaded is removed from the server once the build drops it.
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One upload at a time.
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://5tansolution.com
+  FTP_IP: 145.79.30.157
+  FTP_USER: u478925405.5tansolution.com
+  # The server's certificate is for *.hstgr.io, so connect to FTP_IP under such a name.
+  FTP_CERT_NAME: ftp.hstgr.io
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Upload to Hostinger
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        working-directory: dist/browser
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/deploy-hostinger.sh"

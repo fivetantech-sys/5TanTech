@@ -1,0 +1,25 @@
+<section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
+  <div class="text-center mb-10">
+    <span class="section-badge">FAQ</span>
+    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      Questions clients <span class="text-gradient">ask first</span>
+    </h2>
+  </div>
+
+  <div class="space-y-3">
+    @for (item of questions; track item.q) {
+      <details class="faq-item">
+        <summary>
+          <span>{{ item.q }}</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </summary>
+        <p>{{ item.a }}</p>
+      </details>
+    }
+  </div>
+
+  <p class="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
+    Something else on your mind?
+    <a routerLink="/" fragment="contact" class="font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-2">Ask us directly</a>.
+  </p>
+</section>

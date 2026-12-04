@@ -1,0 +1,81 @@
+:host {
+  display: block;
+}
+
+.hero-dot-grid {
+  background-size: 4rem 4rem;
+  background-image:
+    linear-gradient(to right, #cbd5e1 1px, transparent 1px),
+    linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
+}
+
+:host-context(.dark) .hero-dot-grid {
+  background-image:
+    linear-gradient(to right, #1e293b 1px, transparent 1px),
+    linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.375rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background-color: rgba(99, 102, 241, 0.08);
+  color: #4338ca;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 1.75rem;
+}
+
+:host-context(.dark) .badge {
+  color: #a5b4fc;
+}
+
+/*
+  Staggered entrance. The headline only slides (it never starts invisible) so
+  the main message paints immediately.
+*/
+.hero-step {
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-sub {
+  animation-delay: 0.1s;
+}
+
+.hero-ctas {
+  animation-delay: 0.2s;
+}
+
+.hero-stats {
+  animation-delay: 0.3s;
+}
+
+.hero-h1 {
+  animation: rise 0.6s ease both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.875rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+:host-context(.dark) .stat-card {
+  border-color: #1e293b;
+  background-color: rgba(15, 23, 42, 0.5);
+}
