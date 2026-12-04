@@ -25,6 +25,7 @@
               "src/theme-init.js",
               "src/robots.txt",
               "src/sitemap.xml",
+              "src/google88bbfc85e372a1bf.html",
               "src/assets",
               {
                 "glob": ".htaccess",
