@@ -1,0 +1,59 @@
+<section id="industries" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-labelledby="industries-heading">
+
+  <div class="text-center mb-10 sm:mb-14">
+    <span class="section-badge">Who We Build For</span>
+    <h2 id="industries-heading" class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+      Software for <span class="text-gradient">your kind of business</span>
+    </h2>
+    <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-base sm:text-lg">
+      Find your industry, see what we would build, and look at a real project we have done for it.
+    </p>
+  </div>
+
+  <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+    @for (industry of industries; track industry.name; let i = $index) {
+      <li
+        appReveal
+        [style.animation-delay]="(i * 0.04) + 's'"
+        class="flex flex-col p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 hover:border-indigo-500/60 transition-colors"
+      >
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{{ industry.name }}</h3>
+        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">{{ industry.problem }}</p>
+
+        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-2">What we build</p>
+        <ul class="space-y-1.5 mb-5 text-sm text-slate-700 dark:text-slate-300">
+          @for (item of industry.builds; track item) {
+            <li class="flex gap-2">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" aria-hidden="true"></span>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-3">
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            <span class="font-semibold text-slate-800 dark:text-slate-200">Proof:</span>&nbsp;
+            @if (industry.proof.href) {
+              <a [href]="industry.proof.href" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300 underline underline-offset-2">
+                {{ industry.proof.label }}
+                <lucide-icon [img]="ExternalLinkIcon" class="w-3.5 h-3.5" aria-hidden="true" />
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            } @else {
+              {{ industry.proof.label }}
+            }
+          </p>
+          <a
+            routerLink="/" fragment="contact"
+            (click)="choose(industry)"
+            class="group inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300"
+          >
+            Talk to us about this<span class="sr-only">: {{ industry.name }}</span>
+            <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          </a>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

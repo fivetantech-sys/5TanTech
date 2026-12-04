@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { HeroComponent } from '../hero/hero.component';
 import { MarqueeComponent } from '../marquee/marquee.component';
+import { IndustriesComponent } from '../industries/industries.component';
 import { ServicesComponent } from '../services/services.component';
 import { PortfolioComponent } from '../portfolio/portfolio.component';
 import { ProcessComponent } from '../process/process.component';
@@ -15,6 +16,7 @@ import { ContactComponent } from '../contact/contact.component';
     HeroComponent,
     MarqueeComponent,
     ServicesComponent,
+    IndustriesComponent,
     PortfolioComponent,
     ProcessComponent,
     EngagementComponent,
@@ -25,6 +27,7 @@ import { ContactComponent } from '../contact/contact.component';
     <app-hero />
     <app-marquee />
     <app-services />
+    <app-industries />
     <app-portfolio />
     <app-process />
     <app-engagement />

@@ -32,6 +32,14 @@ export class FaqComponent {
       a: 'Yes. You can ask for a single service, such as UI/UX design, testing or an integration, and keep the rest with your own team.',
     },
     {
+      q: 'Do you work with businesses in Pakistan as well as abroad?',
+      a: 'Yes. We are based in Pakistan and work remotely with clients at home and abroad. Reach us through the form below, by email or on WhatsApp.',
+    },
+    {
+      q: 'Can you build an ordering app for my restaurant?',
+      a: 'Yes. We built the Al Raheem food ordering app on Google Play: customers order for pickup or delivery, and staff manage orders, the kitchen queue and daily sales. We can plan the same kind of app around your menu and brand.',
+    },
+    {
       q: 'Which technologies do you use?',
       a: 'It depends on the project. Our work covers tools such as .NET, Java, Node.js, Laravel, Angular, React and Flutter, and we explain why we recommend a particular stack.',
     },
