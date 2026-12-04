@@ -167,7 +167,9 @@
 
       <p class="mt-5 text-sm text-slate-600 dark:text-slate-400">
         Prefer email? Write to
-        <a [href]="'mailto:' + email" class="font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-2">{{ email }}</a>.
+        <a [href]="'mailto:' + email" class="font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-2">{{ email }}</a>,
+        or message us on
+        <a [href]="whatsappLink" target="_blank" rel="noopener" class="font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-2">WhatsApp ({{ whatsapp }})</a>.
       </p>
     </div>
   </div>

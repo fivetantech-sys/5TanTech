@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { LucideAngularModule, Mail, MapPin, Clock } from 'lucide-angular';
+import { LucideAngularModule, Mail, MapPin, Clock, MessageCircle } from 'lucide-angular';
 import { SITE, ServiceName } from '../../content/site';
 import { servicePagePath } from '../../content/service-pages';
 
@@ -22,10 +22,13 @@ export class FooterComponent {
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly MailIcon = Mail;
+  readonly WhatsAppIcon = MessageCircle;
   readonly MapPinIcon = MapPin;
   readonly ClockIcon = Clock;
 
   readonly email = SITE.email;
+  readonly whatsapp = SITE.whatsapp;
+  readonly whatsappLink = SITE.whatsappLink;
   readonly pagePath = servicePagePath;
   /** The footer lists the main offers; the rest are one click away. */
   readonly featuredServices: ServiceName[] = [

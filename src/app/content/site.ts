@@ -6,6 +6,8 @@ export const SITE = {
   name: '5Tan Solutions',
   url: 'https://5tansolution.com',
   email: 'info@5tansolution.com',
+  whatsapp: '+92 335 2227626',
+  whatsappLink: 'https://wa.me/923352227626?text=' + encodeURIComponent('Hi 5Tan Solutions, I found you on your website.'),
 } as const;
 
 export const STATS = [

@@ -41,6 +41,8 @@ export class ContactComponent {
   readonly ArrowRightIcon = ArrowRight;
 
   readonly email = SITE.email;
+  readonly whatsapp = SITE.whatsapp;
+  readonly whatsappLink = SITE.whatsappLink;
   readonly serviceGroups = SERVICE_GROUPS;
   readonly minBrief = MIN_BRIEF_LENGTH;
   /** Requires a dot in the domain, which Angular's email validator alone does not. */

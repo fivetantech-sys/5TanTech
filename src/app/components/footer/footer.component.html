@@ -63,6 +63,10 @@
             <a [href]="'mailto:' + email" class="footer-link">{{ email }}</a>
           </li>
           <li class="contact-item">
+            <lucide-icon [img]="WhatsAppIcon" class="contact-icon" aria-hidden="true" />
+            <a [href]="whatsappLink" target="_blank" rel="noopener" class="footer-link">WhatsApp {{ whatsapp }}</a>
+          </li>
+          <li class="contact-item">
             <lucide-icon [img]="MapPinIcon" class="contact-icon" aria-hidden="true" />
             <span>Remote · Worldwide</span>
           </li>

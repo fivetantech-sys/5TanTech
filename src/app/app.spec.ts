@@ -114,6 +114,15 @@ describe('Site', () => {
     expect(fixture.componentInstance.covering()).toBeFalse();
   });
 
+  it('offers a WhatsApp button next to the chat button once the visitor scrolls', () => {
+    const fixture = TestBed.createComponent(ChatLauncherComponent);
+    fixture.componentInstance.scrolled.set(true);
+    fixture.detectChanges();
+    const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>('a.whatsapp');
+    expect(link?.href).toContain('https://wa.me/923352227626');
+    expect(link?.getAttribute('aria-label')).toBe('Message us on WhatsApp');
+  });
+
   it('keeps every page title short enough for search results', () => {
     for (const route of routes) {
       expect(String(route.title).length).toBeLessThanOrEqual(60);
