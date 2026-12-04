@@ -17,6 +17,8 @@ interface Project {
     height: number;
   };
   demoLink?: string;
+  /** Text for the demo link; defaults to "View live demo". */
+  linkLabel?: string;
 }
 
 @Component({
@@ -55,6 +57,25 @@ export class PortfolioComponent {
       tags: ['PHP', 'SQLite', 'Admin Panel', 'SEO'],
       image: { src: 'assets/portfolio/zehras-canvas.webp', width: 900, height: 416 },
       demoLink: 'https://zehrascanvas.5tansolution.com',
+    },
+    {
+      title: 'Falah Foundation',
+      category: 'Non-profit Website',
+      description:
+        'The website of a Lahore foundation that has supported children with special needs since 2009, with online donations, a shop and volunteer sign-up. A new website and mobile app are in progress.',
+      tags: ['WordPress', 'Elementor', 'GiveWP', 'WooCommerce'],
+      image: { src: 'assets/portfolio/falah-foundation.webp', width: 900, height: 416 },
+      demoLink: 'https://www.falahfoundation.org.pk/',
+    },
+    {
+      title: 'Al Rahim Zaika House',
+      category: 'Mobile App',
+      description:
+        'A food ordering app for Al Raheem: customers order biryani, pulao and more for pickup or home delivery, and staff sign in to manage orders.',
+      tags: ['Android', 'Google Play', 'Food Ordering', 'Delivery'],
+      image: { src: 'assets/portfolio/al-rahim-zaika-house.webp', width: 900, height: 416 },
+      demoLink: 'https://play.google.com/store/apps/details?id=com.alrahimzaikahouse',
+      linkLabel: 'Get it on Google Play',
     },
     {
       title: '5Tan ERP Suite',

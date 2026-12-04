@@ -6,7 +6,7 @@
       Projects &amp; <span class="text-gradient">products</span>
     </h2>
     <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-base sm:text-lg">
-      A selection of platforms we have worked on. Try PLAMS and Zehra's Canvas live, or ask for a walkthrough of the one closest to your idea.
+      A selection of platforms we have worked on. Open the live ones below, or ask for a walkthrough of the one closest to your idea.
     </p>
   </div>
 
@@ -54,8 +54,8 @@
               rel="noopener noreferrer"
               class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300 after:absolute after:inset-0 after:rounded-2xl"
             >
-              View live demo
-              <span class="sr-only">of {{ project.title }} (opens in a new tab)</span>
+              {{ project.linkLabel ?? 'View live demo' }}
+              <span class="sr-only">: {{ project.title }} (opens in a new tab)</span>
               <lucide-icon [img]="ExternalLinkIcon" class="w-4 h-4" aria-hidden="true" />
             </a>
           } @else {
